@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About HIV & AIDS - HIV Awareness</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #f7f5f6;
+      --text: #2f2f35;
+      --muted: #6b6b72;
+      --dusty-pink: #c58ea4;
+      --dusty-pink-dark: #a86f84;
+      --card-bg: #ffffff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    
+    /* Header */
+    header {
+      background: linear-gradient(90deg, rgba(197,142,164,0.95), rgba(168,111,132,0.95));
+      color: white;
+      padding: 18px 0;
+      box-shadow: 0 6px 24px rgba(40, 37, 40, 0.08);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    
+    .header-content {
+  display: flex;
+  align-items: center;
+  position: relative;
+    }
+    
+    .logo {
+      font-size: 24px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo-icon {
+      margin-right: 10px;
+      font-size: 32px;
+    }
+    
+    /* Navigation */
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+    
+    nav ul li {
+      margin-left: 25px;
+    }
+    
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.18s ease;
+    }
+    
+    nav ul li a:hover, nav ul li a.active {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Hamburger Menu */
+    .hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  width: 30px;
+  height: 21px;
+  justify-content: space-between;
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: 18px 20px 0 0;
+    }
+    
+    .hamburger span {
+      display: block;
+      height: 3px;
+      width: 100%;
+      background-color: white;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+    
+    .hamburger.active span:nth-child(1) {
+      transform: translateY(9px) rotate(45deg);
+    }
+    
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+    
+    .hamburger.active span:nth-child(3) {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+    
+    /* Page Title */
+    .page-title {
+      text-align: center;
+      margin: 60px 0 40px;
+    }
+    
+    .page-title h1 {
+      font-size: 36px;
+      color: var(--text);
+      font-weight: 700;
+    }
+    
+    /* About Section */
+    .about-section {
+      padding: 40px 0 80px;
+    }
+    
+    .about-container {
+      display: flex;
+      align-items: center;
+      gap: 50px;
+      margin-bottom: 60px;
+    }
+    
+    .about-image {
+      flex: 1;
+      height: 400px;
+      border-radius: 12px;
+      background: linear-gradient(rgba(197,142,164,0.1), rgba(255,255,255,0.05)), 
+                  url('assets/hiv.jpg');
+      background-size: cover;
+      background-position: center;
+    }
+    
+    .about-text {
+      flex: 1;
+    }
+    
+    .about-text h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+    
+    .about-text p {
+      margin-bottom: 20px;
+      color: var(--muted);
+    }
+    
+    /* Bottom Info */
+    .bottom-info {
+      display: flex;
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .vision, .mission {
+      flex: 1;
+      background-color: var(--card-bg);
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .bottom-info h3 {
+      color: var(--dusty-pink);
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(90deg, rgba(168,111,132,0.95), rgba(197,142,164,0.95));
+      color: white;
+      padding: 40px 0 20px;
+      margin-top: 60px;
+    }
+    
+    .footer-content {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+    
+    .footer-section {
+      flex: 1;
+      min-width: 250px;
+      margin-bottom: 30px;
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+          .hamburger {
+            display: flex !important;
+            z-index: 101;
+          }
+      
+      nav ul {
+        position: fixed;
+        top: 80px;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(90deg, rgba(197,142,164,0.98), rgba(168,111,132,0.98));
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+        transform: translateY(-100%);
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+      
+      nav ul.active {
+        transform: translateY(0);
+        opacity: 1;
+      }
+      
+      nav ul li {
+        margin: 10px 0;
+        width: 100%;
+        text-align: center;
+      }
+      
+      .about-container {
+        flex-direction: column;
+      }
+      
+      .about-image {
+        width: 100%;
+        height: 300px;
+        min-height: 200px;
+        background-repeat: no-repeat;
+        background-size: cover;
+        background-position: center;
+        display: block;
+      }
+      
+      .bottom-info {
+        flex-direction: column;
+      }
+      
+      .page-title h1 {
+        font-size: 28px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <span class="logo-icon"><i class="fas fa-ribbon"></i></span>
+          HIV Awareness
+        </div>
+        <div class="hamburger" id="hamburger">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <nav>
+          <ul id="nav-menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html" class="active">About</a></li>
+            <li><a href="prevention.html">Prevention</a></li>
+            <li><a href="symptoms.html">Symptoms</a></li>
+            <li><a href="testing.html">Testing</a></li>
+            <li><a href="faqs.html">FAQs</a></li>
+            <li><a href="contact.html#contact-form">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Page Title -->
+  <div class="page-title">
+    <h1>About HIV & AIDS</h1>
+  </div>
+
+  <!-- Main Content -->
+  <section class="about-section">
+    <div class="container">
+      <div class="about-container">
+        <div class="about-image"></div>
+        <div class="about-text">
+          <h2>Understanding HIV & AIDS</h2>
+          <p><strong>HIV (Human Immunodeficiency Virus)</strong> is a virus that attacks the body's immune system. If left untreated, it can lead to <strong>AIDS (Acquired Immunodeficiency Syndrome)</strong>.</p>
+          <p>HIV targets the body's CD4 cells (T cells), which help the immune system fight off infections. Without treatment, HIV reduces the number of CD4 cells, making the body more vulnerable to infections and diseases.</p>
+          <p>Over time, HIV can destroy so many of these cells that the body can't fight off infections and disease. These opportunistic infections signal that the person has AIDS, the last stage of HIV infection.</p>
+          <p>No effective cure currently exists for HIV. But with proper medical care, HIV can be controlled. People with HIV who get effective treatment can live long, healthy lives and protect their partners.</p>
+        </div>
+      </div>
+
+      <div class="bottom-info">
+        <div class="vision">
+          <h3>Our Vision</h3>
+          <p>We envision a world where no one dies of AIDS or suffers because of HIV stigma. A world where everyone receives equal care and information regardless of their HIV status.</p>
+        </div>
+        <div class="mission">
+          <h3>Our Mission</h3>
+          <p>We are dedicated to raising awareness about HIV and AIDS, reducing stigma, and promoting testing, treatment, and education for all.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navMenu = document.getElementById('nav-menu');
+    
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navMenu.classList.toggle('active');
+    });
+    
+    document.querySelectorAll('#nav-menu a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navMenu.classList.remove('active');
+      });
+    });
+    
+    // Redirect to Prevention page when user scrolls to bottom
+    window.addEventListener('scroll', function() {
+        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) {
+            window.location.href = 'Prevention.html'; // Change to your next page
+        }
+    });
+  </script>
+
+  <!-- Scroll to Top Button -->
+  <button id="scrollTopBtn" aria-label="Back to top">
+    <span class="arrow-icon"><i class="fas fa-arrow-up"></i></span>
+  </button>
+
+  <style>
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 50%;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 9999;
+      transition: background 0.3s, color 0.3s;
+    }
+    #scrollTopBtn.pink {
+      background: var(--dusty-pink);
+      color: #fff;
+    }
+    #scrollTopBtn.white {
+      background: #fff;
+      color: var(--dusty-pink);
+      border: 2px solid var(--dusty-pink);
+    }
+    #scrollTopBtn .arrow-icon {
+      font-size: 1.6rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  </style>
+  <script>
+    // Show/hide and style scroll-to-top button
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+    function updateScrollBtn() {
+      if (window.scrollY > 200) {
+        scrollTopBtn.style.display = 'flex';
+        // Detect background color
+        let pinkSections = document.querySelectorAll('header, .facts, footer');
+        let btnRect = scrollTopBtn.getBoundingClientRect();
+        let isOnPink = false;
+        pinkSections.forEach(section => {
+          let rect = section.getBoundingClientRect();
+          if (
+            btnRect.bottom > rect.top &&
+            btnRect.top < rect.bottom &&
+            btnRect.right > rect.left &&
+            btnRect.left < rect.right
+          ) {
+            isOnPink = true;
+          }
+        });
+        if (isOnPink) {
+          scrollTopBtn.classList.remove('pink');
+          scrollTopBtn.classList.add('white');
+        } else {
+          scrollTopBtn.classList.remove('white');
+          scrollTopBtn.classList.add('pink');
+        }
+      } else {
+        scrollTopBtn.style.display = 'none';
+      }
+    }
+    window.addEventListener('scroll', updateScrollBtn);
+    window.addEventListener('resize', updateScrollBtn);
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>

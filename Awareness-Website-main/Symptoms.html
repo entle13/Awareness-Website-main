@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HIV Symptoms</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root{
+            --bg: #f7f5f6;
+            --text: #2f2f35;
+            --muted: #6b6b72;
+            --dusty-pink: #c58ea4;
+            --dusty-pink-dark: #a86f84;
+            --card-bg: #ffffff;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            width: 30px;
+            height: 21px;
+            justify-content: space-between;
+        }
+        .hamburger span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: white;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: translateY(9px) rotate(45deg);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: translateY(-9px) rotate(-45deg);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 32px;
+            color: var(--text);
+            display: inline-block;
+            padding-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .section-title h2:after {
+            content: '';
+            position: absolute;
+            width: 72px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--dusty-pink), var(--dusty-pink-dark));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 4px;
+        }
+
+        .symptoms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+        }
+
+   .symptom-card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  padding: 26px 28px;
+  box-shadow: 0 10px 30px rgba(41,34,37,0.04);
+  transition: transform 0.28s cubic-bezier(.2,.9,.3,1);
+  border-top: 4px solid var(--dusty-pink);
+}
+
+/* Responsive for small screens */
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex !important;
+    z-index: 101;
+  }
+  nav ul {
+    position: fixed;
+    top: 80px;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(90deg, rgba(197,142,164,0.98), rgba(168,111,132,0.98));
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    z-index: 99;
+  }
+  nav ul.active {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  nav ul li {
+    margin: 10px 0;
+    width: 100%;
+    text-align: center;
+  }
+  nav ul li a {
+    display: block;
+    padding: 12px 0;
+    font-size: 18px;
+  }
+}
+
+        .symptom-card h3 {
+            color: var(--text);
+            margin-bottom: 12px;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+        }
+
+        .symptom-card ul {
+            list-style-position: inside;
+            margin-left: 10px;
+        }
+
+        .symptom-card li {
+            margin-bottom: 8px;
+            padding-left: 10px;
+        }
+
+        .symptom-card li:before {
+            content: "\2022";
+            color: var(--dusty-pink);
+            font-weight: 700;
+            display: inline-block;
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .note-box {
+            background-color: #fff7f8;
+            border-left: 4px solid var(--dusty-pink-dark);
+            padding: 20px;
+            margin-top: 40px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(168,111,132,0.06);
+        }
+
+        .note-box h3 {
+            color: var(--dusty-pink-dark);
+            margin-bottom: 10px;
+        }
+
+        .back-button {
+            display: inline-block;
+            background-color: var(--dusty-pink);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 30px;
+            transition: all 0.18s ease;
+            box-shadow: 0 8px 22px rgba(197,142,164,0.08);
+            font-weight: 700;
+        }
+
+        .back-button:hover {
+            background-color: var(--dusty-pink-dark);
+        }
+
+        @media (max-width: 768px) {
+            .symptoms-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title h2 {
+                font-size: 28px;
+            }
+            .hamburger {
+                display: flex !important;
+                z-index: 101;
+            }
+        }/* Header Styles */
+        header {
+            background: linear-gradient(90deg, rgba(197,142,164,0.95), rgba(168,111,132,0.95));
+            color: white;
+            padding: 18px 0;
+            box-shadow: 0 6px 24px rgba(40, 37, 40, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(4px);
+        }
+        
+        .header-content {
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        .logo {
+            margin-right: auto;
+        }
+        .hamburger {
+            position: absolute;
+            top: 0;
+            right: 0;
+            margin: 18px 20px 0 0;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            letter-spacing: 0.2px;
+        }
+        
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 32px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 25px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.18s ease;
+            padding: 6px 12px;
+            border-radius: 8px;
+            opacity: 0.95;
+            font-size: 15px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" aria-label="Back to top">
+        <span class="arrow-icon"><i class="fas fa-arrow-up"></i></span>
+    </button>
+
+    <style>
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 32px;
+            right: 32px;
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 9999;
+            transition: background 0.3s, color 0.3s;
+        }
+        #scrollTopBtn.pink {
+            background: var(--dusty-pink);
+            color: #fff;
+        }
+        #scrollTopBtn.white {
+            background: #fff;
+            color: var(--dusty-pink);
+            border: 2px solid var(--dusty-pink);
+        }
+        #scrollTopBtn .arrow-icon {
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+    <script>
+        // Show/hide and style scroll-to-top button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        function updateScrollBtn() {
+            if (window.scrollY > 200) {
+                scrollTopBtn.style.display = 'flex';
+                // Detect background color
+                let pinkSections = document.querySelectorAll('header, .facts, footer');
+                let btnRect = scrollTopBtn.getBoundingClientRect();
+                let isOnPink = false;
+                pinkSections.forEach(section => {
+                    let rect = section.getBoundingClientRect();
+                    if (
+                        btnRect.bottom > rect.top &&
+                        btnRect.top < rect.bottom &&
+                        btnRect.right > rect.left &&
+                        btnRect.left < rect.right
+                    ) {
+                        isOnPink = true;
+                    }
+                });
+                if (isOnPink) {
+                    scrollTopBtn.classList.remove('pink');
+                    scrollTopBtn.classList.add('white');
+                } else {
+                    scrollTopBtn.classList.remove('white');
+                    scrollTopBtn.classList.add('pink');
+                }
+            } else {
+                scrollTopBtn.style.display = 'none';
+            }
+        }
+        window.addEventListener('scroll', updateScrollBtn);
+        window.addEventListener('resize', updateScrollBtn);
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    </script>
+
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon"><i class="fas fa-ribbon"></i></span>
+                    HIV Awareness
+                </div>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <nav>
+                    <ul id="nav-menu">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="prevention.html">Prevention</a></li>
+                        <li><a href="symptoms.html" class="active">Symptoms</a></li>
+                        <li><a href="testing.html">Testing</a></li>
+                        <li><a href="faqs.html">FAQs</a></li>
+                        <li><a href="contact.html#contact-form">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+        document.querySelectorAll('#nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+    </header>
+
+    <div class="container">
+        <div class="section-title">
+            <h2>HIV Symptoms</h2>
+        </div>
+        
+        <div class="symptoms-grid">
+            <div class="symptom-card">
+                <h3><i class="fas fa-exclamation-triangle" style="color: var(--dusty-pink); margin-right: 10px;"></i> Early Symptoms (2-4 weeks after infection)</h3>
+                <ul>
+                    <li>Fever</li>
+                    <li>Chills</li>
+                    <li>Rash</li>
+                    <li>Night sweats</li>
+                    <li>Muscle aches</li>
+                    <li>Sore throat</li>
+                    <li>Fatigue</li>
+                    <li>Swollen lymph nodes</li>
+                    <li>Mouth ulcers</li>
+                </ul>
+            </div>
+            
+            <div class="symptom-card">
+                <h3><i class="fas fa-clock" style="color: var(--dusty-pink-dark); margin-right: 10px;"></i> Clinical Latency Stage</h3>
+                <ul>
+                    <li>May not have any symptoms</li>
+                    <li>HIV is still active but reproduces at low levels</li>
+                    <li>Without treatment, this period can last a decade or longer</li>
+                    <li>Some people progress through this stage faster</li>
+                    <li>Can still transmit HIV to others</li>
+                </ul>
+            </div>
+            
+            <div class="symptom-card">
+                <h3><i class="fas fa-exclamation-circle" style="color: var(--dusty-pink); margin-right: 10px;"></i> Symptoms of AIDS</h3>
+                <ul>
+                    <li>Rapid weight loss</li>
+                    <li>Recurring fever or profuse night sweats</li>
+                    <li>Extreme and unexplained tiredness</li>
+                    <li>Prolonged swelling of lymph glands</li>
+                    <li>Diarrhea that lasts for more than a week</li>
+                    <li>Sores of the mouth, anus, or genitals</li>
+                    <li>Pneumonia</li>
+                    <li>Memory loss, depression, other neurologic disorders</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="note-box">
+            <h3><i class="fas fa-info-circle" style="margin-right: 10px;"></i> Important Note</h3>
+            <p>Many of these symptoms can be caused by other illnesses. The only way to know if you have HIV is to get tested. If you think you may have been exposed to HIV, talk to a healthcare provider about testing options.</p>
+        </div>
+       
+    </div>
+    <script>
+    // Redirect to next page when user scrolls to bottom
+    window.addEventListener('scroll', function() {
+        if ((window.innerHeight + window.scrollY) >= document.body.offsetHeight) {
+            window.location.href = 'testing.html'; // Change to your next page
+        }
+    });
+</script>
+</body>
+</html>
